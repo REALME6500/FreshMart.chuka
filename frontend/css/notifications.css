@@ -1,0 +1,167 @@
+/* ============================================================
+   FreshMart Toast Notification System
+   ============================================================ */
+
+#fm-toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    max-width: 380px;
+    width: calc(100vw - 48px);
+}
+
+/* Base toast card */
+.fm-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.07),
+        0 10px 30px -5px rgba(0, 0, 0, 0.15);
+    border-left: 4px solid transparent;
+    position: relative;
+    overflow: hidden;
+    pointer-events: all;
+    cursor: default;
+    /* Entrance start state */
+    opacity: 0;
+    transform: translateX(60px) scale(0.96);
+    transition:
+        opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Visible state */
+.fm-toast--visible {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+/* Hiding state */
+.fm-toast--hiding {
+    opacity: 0;
+    transform: translateX(60px) scale(0.96);
+    transition:
+        opacity 0.28s ease-in,
+        transform 0.28s ease-in;
+}
+
+/* ── Type variants ── */
+.fm-toast--success {
+    border-left-color: #16a34a;
+}
+.fm-toast--error {
+    border-left-color: #dc2626;
+}
+.fm-toast--warning {
+    border-left-color: #d97706;
+}
+.fm-toast--info {
+    border-left-color: #2563eb;
+}
+
+/* ── Icon ── */
+.fm-toast__icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+}
+
+.fm-toast__icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.fm-toast--success .fm-toast__icon { color: #16a34a; }
+.fm-toast--error   .fm-toast__icon { color: #dc2626; }
+.fm-toast--warning .fm-toast__icon { color: #d97706; }
+.fm-toast--info    .fm-toast__icon { color: #2563eb; }
+
+/* ── Body / Message ── */
+.fm-toast__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.fm-toast__message {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+/* ── Close button ── */
+.fm-toast__close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    color: #94a3b8;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s, background 0.2s;
+    margin-top: 1px;
+}
+
+.fm-toast__close svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+.fm-toast__close:hover {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+/* ── Progress bar ── */
+.fm-toast__progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: currentColor;
+    opacity: 0.18;
+    transform-origin: left;
+    transform: scaleX(1);
+    transition: transform linear;
+}
+
+.fm-toast--success .fm-toast__progress { color: #16a34a; }
+.fm-toast--error   .fm-toast__progress { color: #dc2626; }
+.fm-toast--warning .fm-toast__progress { color: #d97706; }
+.fm-toast--info    .fm-toast__progress { color: #2563eb; }
+
+.fm-toast__progress--running {
+    transform: scaleX(0);
+}
+
+.fm-toast__progress--paused {
+    transform: none !important;
+    transition: none !important;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+    #fm-toast-container {
+        top: 12px;
+        right: 12px;
+        width: calc(100vw - 24px);
+    }
+}

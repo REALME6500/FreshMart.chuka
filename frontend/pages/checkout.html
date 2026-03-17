@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | FreshMart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="landing-header">
+        <div class="container nav">
+            <a href="../index.html" class="logo" style="text-decoration: none;">
+                <span class="logo-icon">🛒</span>
+                <span class="logo-text">FreshMart</span>
+            </a>
+
+            <a href="cart.html" class="signin-link">Back to Cart</a>
+        </div>
+    </header>
+
+    <!-- ================= CHECKOUT ================= -->
+    <section class="checkout-section container">
+
+        <h2 class="checkout-title">Checkout</h2>
+
+        <div class="checkout-layout">
+
+            <!-- LEFT SIDE -->
+            <div class="checkout-details">
+
+                <h3>Delivery Information</h3>
+
+                <div class="form-group">
+                    <label for="deliveryName">Full Name</label>
+                    <input id="deliveryName" name="deliveryName" type="text" placeholder="Enter full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryPhone">Phone Number</label>
+                    <input id="deliveryPhone" name="deliveryPhone" type="text" placeholder="07XXXXXXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryLocation">Delivery Location</label>
+                    <select id="deliveryLocation" name="deliveryLocation" required>
+                        <option value="">-- Select location --</option>
+                        <option value="Ndagani">Ndagani</option>
+                        <option value="Mungonii">Mungonii</option>
+                        <option value="Low Lands">Low Lands</option>
+                        <option value="Slaughter">Slaughter</option>
+                        <option value="Marine">Marine</option>
+                        <option value="Chuka Town">Chuka Town</option>
+                        <option value="Chuka General">Chuka General</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveryAddress">Hostel / Details</label>
+                    <input id="deliveryAddress" name="deliveryAddress" type="text"
+                        placeholder="e.g. Jomo Kenyatta Hostel" required>
+                </div>
+
+                <!-- PAYMENT METHOD -->
+                <h3>Payment Method</h3>
+
+                <div class="payment-methods">
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="mpesa" checked>
+                        M-Pesa
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="bank">
+                        Bank Card
+                    </label>
+
+                </div>
+
+                <!-- MPESA SECTION -->
+                <div class="payment-box mpesa-payment" id="mpesa-box">
+                    <p>
+                        You will receive an M-Pesa STK push on your phone.
+                    </p>
+
+                    <div class="form-group">
+                        <label for="mpesaPhone">M-Pesa Phone <span class="required">*</span></label>
+                        <input id="mpesaPhone" name="mpesaPhone" type="text" placeholder="07XXXXXXXX" required>
+                        <small class="form-hint">Enter the phone number registered with M-Pesa</small>
+                    </div>
+
+                    <button class="btn-primary full-width">
+                        Pay with M-Pesa
+                    </button>
+                </div>
+
+                <!-- BANK SECTION -->
+                <div class="payment-box hidden" id="bank-box">
+
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" placeholder="MM/YY">
+                    </div>
+
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" placeholder="123">
+                    </div>
+
+                    <button class="btn-primary full-width">
+                        Pay with Card
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="checkout-summary">
+
+                <h3>Order Summary</h3>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="checkoutSubtotal">KES 0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span id="checkoutDelivery">KES 50</span>
+                </div>
+
+                <div class="summary-row delivery-estimate">
+                    <span>🕐 Estimated Delivery</span>
+                    <span id="deliveryEstimate">Select location</span>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span id="checkoutTotal">KES 0</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script type="module" src="../js/checkout.js"></script>
+    <script>
+        // Inline script for basic UI toggles remains for now, 
+        // but we'll move logic to checkout.js where possible
+        const paymentRadios = document.querySelectorAll('input[name="payment"]');
+        const mpesaBox = document.getElementById('mpesa-box');
+        const bankBox = document.getElementById('bank-box');
+
+        paymentRadios.forEach(radio => {
+            radio.addEventListener('change', function () {
+                if (this.value === 'mpesa') {
+                    mpesaBox.classList.remove('hidden');
+                    bankBox.classList.add('hidden');
+                } else {
+                    bankBox.classList.remove('hidden');
+                    mpesaBox.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

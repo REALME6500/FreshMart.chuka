@@ -1,0 +1,72 @@
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+@import url('notifications.css');
+
+:root {
+    --primary: #2e7d32;
+    --primary-dark: #1b5e20;
+    --accent: #4caf50;
+
+    --bg-light: #f3f7f4;
+    --hero-bg: #e8f5e9;
+    --white: #ffffff;
+
+    --text-dark: #1a1a1a;
+    --text-light: #555;
+
+    --radius: 12px;
+    --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* ================= RESPONSIVE FOUNDATION ================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img,
+video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Fluid Typography */
+h1 {
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+p {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+section {
+    padding: 80px 0;
+}
